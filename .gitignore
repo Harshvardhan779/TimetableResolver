@@ -1,0 +1,24 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+
+# Next.js
+web/node_modules/
+web/.next/
+web/out/
+web/.env.local
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Local database credentials, env files & runtime uploads
+*.user
+*.suo
+.env
+.env.*
+!.env.local.example
+Timetable.Api/App_Data/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:5242
+
+### API and PostgreSQL readiness
+GET {{baseUrl}}/api/health
+
+### Dataset summary and current conflicts
+GET {{baseUrl}}/api/timetable/data
+
+### Current generated result (404 until a run has been generated)
+GET {{baseUrl}}/api/timetable/current
+
+### Generate and store a timetable
+POST {{baseUrl}}/api/timetable/generate
+Content-Type: application/json
+
+{
+  "timeLimitSeconds": 300
+}

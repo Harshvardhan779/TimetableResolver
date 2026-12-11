@@ -1,0 +1,11 @@
+**/.git
+**/.vs
+**/bin
+**/obj
+**/App_Data
+web/node_modules
+web/.next
+web/out
+web/.env.local
+*.user
+*.suo

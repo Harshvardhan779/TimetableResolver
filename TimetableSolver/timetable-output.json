@@ -1,0 +1,2048 @@
+{
+  "success": true,
+  "solver": {
+    "engine": "Google OR-Tools CP-SAT",
+    "status": "OPTIMAL",
+    "wallTimeMs": 316,
+    "timeLimitSeconds": 60,
+    "objectiveValue": 0
+  },
+  "summary": {
+    "sectionsTotal": 41,
+    "sectionsScheduled": 1,
+    "totalSlotsScheduled": 52,
+    "teachersInvolved": 9,
+    "unassignedPlaceholderRows": 92,
+    "zeroWorkloadRows": 142
+  },
+  "dataConflicts": [
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Pre Nursery - Lily",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Nursery - Lily",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Nursery - Lavender",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Nursery - Lotus",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Nursery - Marigold",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Junior KG - Lily",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Junior KG - Lavender",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Junior KG - Lotus",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Senior KG - Lily",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Senior KG - Lavender",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "MISSING_CURRICULUM",
+      "section": "Senior KG - Lotus",
+      "subject": "",
+      "message": "No curriculum found for this section; production P4 excludes Pre-Primary/KG."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lavender",
+      "subject": "G.K./Moral",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 1 - Lavender",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lotus",
+      "subject": "G.K./Moral",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 1 - Lotus",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Marigold",
+      "subject": "G.K./Moral",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 1 - Marigold",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "G.K./Moral",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 2 - Lily",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "G.K./Moral",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 2 - Lavender",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "G.K./Moral",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 2 - Lotus",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "G.K./Moral",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 2 - Marigold",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 4 - Lily",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 4 - Lily",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 4 - Lavender",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 4 - Lavender",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 4 - Lotus",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 4 - Lotus",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 5 - Lavender",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "Art Education",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 5 - Lotus",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lily",
+      "subject": "English Language",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lily",
+      "subject": "English Literature",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lily",
+      "subject": "History",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lavender",
+      "subject": "English Language",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lavender",
+      "subject": "English Literature",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 6 - Lavender",
+      "subject": "History",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 7 - Lily",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 7 - Lily",
+      "subject": "English Language",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 7 - Lily",
+      "subject": "English Literature",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 7 - Lily",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 7 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 7 - Lily",
+      "subject": "History",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lily",
+      "subject": "Biology",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lily",
+      "subject": "Chemistry",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lily",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lily",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lily",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lily",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lily",
+      "subject": "History",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lily",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lily",
+      "subject": "Physical Education",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lavender",
+      "subject": "Biology",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lavender",
+      "subject": "Chemistry",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lavender",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lavender",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lavender",
+      "subject": "History",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lavender",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 9 - Lavender",
+      "subject": "Physical Education",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 10 - Lavender",
+      "subject": "Biology",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 10 - Lavender",
+      "subject": "Chemistry",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 10 - Lavender",
+      "subject": "Computer",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 10 - Lavender",
+      "subject": "Hindi",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lavender",
+      "subject": "History",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 10 - Lavender",
+      "subject": "Mathematics",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 10 - Lavender",
+      "subject": "Physical Education",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 11 - Lily",
+      "subject": "Business Studies",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lily",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lily",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 11 - Lavender",
+      "subject": "Business Studies",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "MISSING_TEACHER_ASSIGNMENT",
+      "section": "Grade 12 - Lavender",
+      "subject": "Business Studies",
+      "message": "No formal teaching assignment was found for this section-subject."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 12 - Lavender",
+      "subject": "English Language",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 12 - Lavender",
+      "subject": "English Literature",
+      "message": "Formal assignment uses UNASSIGNED-TT; cannot schedule this lesson."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lily",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lily",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lavender",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lavender",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lotus",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Lotus",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Marigold",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 1 - Marigold",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lily",
+      "subject": "Mathematics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lavender",
+      "subject": "Mathematics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Lotus",
+      "subject": "Mathematics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "G.K./Moral",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 2 - Marigold",
+      "subject": "Mathematics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lily",
+      "subject": "Science",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lavender",
+      "subject": "Science",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Lotus",
+      "subject": "Science",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 3 - Marigold",
+      "subject": "Science",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 4 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lily",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lily",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lavender",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "Art Education",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 5 - Lotus",
+      "subject": "Hindi Vyakaran",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lily",
+      "subject": "History",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lily",
+      "subject": "Physics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lavender",
+      "subject": "History",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 9 - Lavender",
+      "subject": "Physics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lily",
+      "subject": "History",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lily",
+      "subject": "Physics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lavender",
+      "subject": "History",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 10 - Lavender",
+      "subject": "Physics",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 11 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 12 - Lily",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 12 - Lily",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 12 - Lavender",
+      "subject": "English Language",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    },
+    {
+      "type": "UNASSIGNED_TEACHER",
+      "section": "Grade 12 - Lavender",
+      "subject": "English Literature",
+      "message": "Assignment row uses UNASSIGNED-TT \u2014 cannot schedule until teacher assigned."
+    }
+  ],
+  "schedulingConflicts": [],
+  "sectionTimetables": {
+    "Grade 5 - Lily": {
+      "MONDAY": [
+        {
+          "period": 1,
+          "subject": "G.K./Moral",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 2,
+          "subject": "Communication",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 3,
+          "subject": "Science",
+          "teacherCode": "RVS157",
+          "teacherName": "Noshin Siddiqui"
+        },
+        {
+          "period": 4,
+          "subject": "Science",
+          "teacherCode": "RVS157",
+          "teacherName": "Noshin Siddiqui"
+        },
+        {
+          "period": 5,
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship",
+          "teacherCode": "RVS173",
+          "teacherName": "Shivendra Bopche"
+        },
+        {
+          "period": 6,
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship",
+          "teacherCode": "RVS173",
+          "teacherName": "Shivendra Bopche"
+        },
+        {
+          "period": 7,
+          "subject": "English Literature",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        },
+        {
+          "period": 8,
+          "subject": "English Literature",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        }
+      ],
+      "TUESDAY": [
+        {
+          "period": 1,
+          "subject": "Science",
+          "teacherCode": "RVS157",
+          "teacherName": "Noshin Siddiqui"
+        },
+        {
+          "period": 2,
+          "subject": "Science",
+          "teacherCode": "RVS157",
+          "teacherName": "Noshin Siddiqui"
+        },
+        {
+          "period": 3,
+          "subject": "Computer",
+          "teacherCode": "RVS143",
+          "teacherName": "Meenakshi Singh"
+        },
+        {
+          "period": 4,
+          "subject": "Computer",
+          "teacherCode": "RVS143",
+          "teacherName": "Meenakshi Singh"
+        },
+        {
+          "period": 5,
+          "subject": "English Language",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        },
+        {
+          "period": 6,
+          "subject": "English Language",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        },
+        {
+          "period": 7,
+          "subject": "Social Studies",
+          "teacherCode": "RVS95",
+          "teacherName": "Preeti Muchhal"
+        },
+        {
+          "period": 8,
+          "subject": "Social Studies",
+          "teacherCode": "RVS95",
+          "teacherName": "Preeti Muchhal"
+        }
+      ],
+      "WEDNESDAY": [
+        {
+          "period": 1,
+          "subject": "English Language",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        },
+        {
+          "period": 2,
+          "subject": "English Language",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        },
+        {
+          "period": 3,
+          "subject": "Mathematics",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 4,
+          "subject": "Mathematics",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 5,
+          "subject": "Art Education",
+          "teacherCode": "002",
+          "teacherName": "Ruchi Singh"
+        },
+        {
+          "period": 6,
+          "subject": "Art Education",
+          "teacherCode": "002",
+          "teacherName": "Ruchi Singh"
+        },
+        {
+          "period": 7,
+          "subject": "Hindi",
+          "teacherCode": "100049",
+          "teacherName": "Jyoti Solanki"
+        },
+        {
+          "period": 8,
+          "subject": "Hindi",
+          "teacherCode": "100049",
+          "teacherName": "Jyoti Solanki"
+        }
+      ],
+      "THURSDAY": [
+        {
+          "period": 1,
+          "subject": "Mathematics",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 2,
+          "subject": "Mathematics",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 3,
+          "subject": "G.K./Moral",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 4,
+          "subject": "Communication",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 5,
+          "subject": "Science",
+          "teacherCode": "RVS157",
+          "teacherName": "Noshin Siddiqui"
+        },
+        {
+          "period": 6,
+          "subject": "Science",
+          "teacherCode": "RVS157",
+          "teacherName": "Noshin Siddiqui"
+        },
+        {
+          "period": 7,
+          "subject": "English Literature",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        },
+        {
+          "period": 8,
+          "subject": "English Literature",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "period": 1,
+          "subject": "Art Education",
+          "teacherCode": "002",
+          "teacherName": "Ruchi Singh"
+        },
+        {
+          "period": 2,
+          "subject": "Art Education",
+          "teacherCode": "002",
+          "teacherName": "Ruchi Singh"
+        },
+        {
+          "period": 3,
+          "subject": "English Language",
+          "teacherCode": "RVS154",
+          "teacherName": "Soma Dinda"
+        },
+        {
+          "period": 4,
+          "subject": "Mathematics",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 5,
+          "subject": "Social Studies",
+          "teacherCode": "RVS95",
+          "teacherName": "Preeti Muchhal"
+        },
+        {
+          "period": 6,
+          "subject": "Social Studies",
+          "teacherCode": "RVS95",
+          "teacherName": "Preeti Muchhal"
+        },
+        {
+          "period": 7,
+          "subject": "Computer",
+          "teacherCode": "RVS143",
+          "teacherName": "Meenakshi Singh"
+        },
+        {
+          "period": 8,
+          "subject": "Computer",
+          "teacherCode": "RVS143",
+          "teacherName": "Meenakshi Singh"
+        },
+        {
+          "period": 9,
+          "subject": "Hindi",
+          "teacherCode": "100049",
+          "teacherName": "Jyoti Solanki"
+        },
+        {
+          "period": 10,
+          "subject": "Hindi",
+          "teacherCode": "100049",
+          "teacherName": "Jyoti Solanki"
+        }
+      ],
+      "SATURDAY": [
+        {
+          "period": 1,
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship",
+          "teacherCode": "RVS173",
+          "teacherName": "Shivendra Bopche"
+        },
+        {
+          "period": 2,
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship",
+          "teacherCode": "RVS173",
+          "teacherName": "Shivendra Bopche"
+        },
+        {
+          "period": 3,
+          "subject": "Mathematics",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 4,
+          "subject": "Mathematics",
+          "teacherCode": "E2787",
+          "teacherName": "Rajni Soni"
+        },
+        {
+          "period": 5,
+          "subject": "Social Studies",
+          "teacherCode": "RVS95",
+          "teacherName": "Preeti Muchhal"
+        },
+        {
+          "period": 6,
+          "subject": "Social Studies",
+          "teacherCode": "RVS95",
+          "teacherName": "Preeti Muchhal"
+        },
+        {
+          "period": 7,
+          "subject": "Hindi Vyakaran",
+          "teacherCode": "100049",
+          "teacherName": "Jyoti Solanki"
+        },
+        {
+          "period": 8,
+          "subject": "Hindi Vyakaran",
+          "teacherCode": "100049",
+          "teacherName": "Jyoti Solanki"
+        },
+        {
+          "period": 9,
+          "subject": "Karate / Gymnastics / Band / Skating",
+          "teacherCode": "RVS188",
+          "teacherName": "Kajal Shrivastava"
+        },
+        {
+          "period": 10,
+          "subject": "Karate / Gymnastics / Band / Skating",
+          "teacherCode": "RVS188",
+          "teacherName": "Kajal Shrivastava"
+        }
+      ]
+    }
+  },
+  "teacherTimetables": {
+    "Rajni Soni": {
+      "MONDAY": [
+        {
+          "period": 1,
+          "section": "Grade 5 - Lily",
+          "subject": "G.K./Moral"
+        },
+        {
+          "period": 2,
+          "section": "Grade 5 - Lily",
+          "subject": "Communication"
+        }
+      ],
+      "WEDNESDAY": [
+        {
+          "period": 3,
+          "section": "Grade 5 - Lily",
+          "subject": "Mathematics"
+        },
+        {
+          "period": 4,
+          "section": "Grade 5 - Lily",
+          "subject": "Mathematics"
+        }
+      ],
+      "THURSDAY": [
+        {
+          "period": 1,
+          "section": "Grade 5 - Lily",
+          "subject": "Mathematics"
+        },
+        {
+          "period": 2,
+          "section": "Grade 5 - Lily",
+          "subject": "Mathematics"
+        },
+        {
+          "period": 3,
+          "section": "Grade 5 - Lily",
+          "subject": "G.K./Moral"
+        },
+        {
+          "period": 4,
+          "section": "Grade 5 - Lily",
+          "subject": "Communication"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "period": 4,
+          "section": "Grade 5 - Lily",
+          "subject": "Mathematics"
+        }
+      ],
+      "SATURDAY": [
+        {
+          "period": 3,
+          "section": "Grade 5 - Lily",
+          "subject": "Mathematics"
+        },
+        {
+          "period": 4,
+          "section": "Grade 5 - Lily",
+          "subject": "Mathematics"
+        }
+      ]
+    },
+    "Noshin Siddiqui": {
+      "MONDAY": [
+        {
+          "period": 3,
+          "section": "Grade 5 - Lily",
+          "subject": "Science"
+        },
+        {
+          "period": 4,
+          "section": "Grade 5 - Lily",
+          "subject": "Science"
+        }
+      ],
+      "TUESDAY": [
+        {
+          "period": 1,
+          "section": "Grade 5 - Lily",
+          "subject": "Science"
+        },
+        {
+          "period": 2,
+          "section": "Grade 5 - Lily",
+          "subject": "Science"
+        }
+      ],
+      "THURSDAY": [
+        {
+          "period": 5,
+          "section": "Grade 5 - Lily",
+          "subject": "Science"
+        },
+        {
+          "period": 6,
+          "section": "Grade 5 - Lily",
+          "subject": "Science"
+        }
+      ]
+    },
+    "Shivendra Bopche": {
+      "MONDAY": [
+        {
+          "period": 5,
+          "section": "Grade 5 - Lily",
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship"
+        },
+        {
+          "period": 6,
+          "section": "Grade 5 - Lily",
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship"
+        }
+      ],
+      "SATURDAY": [
+        {
+          "period": 1,
+          "section": "Grade 5 - Lily",
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship"
+        },
+        {
+          "period": 2,
+          "section": "Grade 5 - Lily",
+          "subject": "Sanskrit / French / Robotics / Abacus / Entrepreneurship"
+        }
+      ]
+    },
+    "Soma Dinda": {
+      "MONDAY": [
+        {
+          "period": 7,
+          "section": "Grade 5 - Lily",
+          "subject": "English Literature"
+        },
+        {
+          "period": 8,
+          "section": "Grade 5 - Lily",
+          "subject": "English Literature"
+        }
+      ],
+      "TUESDAY": [
+        {
+          "period": 5,
+          "section": "Grade 5 - Lily",
+          "subject": "English Language"
+        },
+        {
+          "period": 6,
+          "section": "Grade 5 - Lily",
+          "subject": "English Language"
+        }
+      ],
+      "WEDNESDAY": [
+        {
+          "period": 1,
+          "section": "Grade 5 - Lily",
+          "subject": "English Language"
+        },
+        {
+          "period": 2,
+          "section": "Grade 5 - Lily",
+          "subject": "English Language"
+        }
+      ],
+      "THURSDAY": [
+        {
+          "period": 7,
+          "section": "Grade 5 - Lily",
+          "subject": "English Literature"
+        },
+        {
+          "period": 8,
+          "section": "Grade 5 - Lily",
+          "subject": "English Literature"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "period": 3,
+          "section": "Grade 5 - Lily",
+          "subject": "English Language"
+        }
+      ]
+    },
+    "Meenakshi Singh": {
+      "TUESDAY": [
+        {
+          "period": 3,
+          "section": "Grade 5 - Lily",
+          "subject": "Computer"
+        },
+        {
+          "period": 4,
+          "section": "Grade 5 - Lily",
+          "subject": "Computer"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "period": 7,
+          "section": "Grade 5 - Lily",
+          "subject": "Computer"
+        },
+        {
+          "period": 8,
+          "section": "Grade 5 - Lily",
+          "subject": "Computer"
+        }
+      ]
+    },
+    "Preeti Muchhal": {
+      "TUESDAY": [
+        {
+          "period": 7,
+          "section": "Grade 5 - Lily",
+          "subject": "Social Studies"
+        },
+        {
+          "period": 8,
+          "section": "Grade 5 - Lily",
+          "subject": "Social Studies"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "period": 5,
+          "section": "Grade 5 - Lily",
+          "subject": "Social Studies"
+        },
+        {
+          "period": 6,
+          "section": "Grade 5 - Lily",
+          "subject": "Social Studies"
+        }
+      ],
+      "SATURDAY": [
+        {
+          "period": 5,
+          "section": "Grade 5 - Lily",
+          "subject": "Social Studies"
+        },
+        {
+          "period": 6,
+          "section": "Grade 5 - Lily",
+          "subject": "Social Studies"
+        }
+      ]
+    },
+    "Ruchi Singh": {
+      "WEDNESDAY": [
+        {
+          "period": 5,
+          "section": "Grade 5 - Lily",
+          "subject": "Art Education"
+        },
+        {
+          "period": 6,
+          "section": "Grade 5 - Lily",
+          "subject": "Art Education"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "period": 1,
+          "section": "Grade 5 - Lily",
+          "subject": "Art Education"
+        },
+        {
+          "period": 2,
+          "section": "Grade 5 - Lily",
+          "subject": "Art Education"
+        }
+      ]
+    },
+    "Jyoti Solanki": {
+      "WEDNESDAY": [
+        {
+          "period": 7,
+          "section": "Grade 5 - Lily",
+          "subject": "Hindi"
+        },
+        {
+          "period": 8,
+          "section": "Grade 5 - Lily",
+          "subject": "Hindi"
+        }
+      ],
+      "FRIDAY": [
+        {
+          "period": 9,
+          "section": "Grade 5 - Lily",
+          "subject": "Hindi"
+        },
+        {
+          "period": 10,
+          "section": "Grade 5 - Lily",
+          "subject": "Hindi"
+        }
+      ],
+      "SATURDAY": [
+        {
+          "period": 7,
+          "section": "Grade 5 - Lily",
+          "subject": "Hindi Vyakaran"
+        },
+        {
+          "period": 8,
+          "section": "Grade 5 - Lily",
+          "subject": "Hindi Vyakaran"
+        }
+      ]
+    },
+    "Kajal Shrivastava": {
+      "SATURDAY": [
+        {
+          "period": 9,
+          "section": "Grade 5 - Lily",
+          "subject": "Karate / Gymnastics / Band / Skating"
+        },
+        {
+          "period": 10,
+          "section": "Grade 5 - Lily",
+          "subject": "Karate / Gymnastics / Band / Skating"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "hardConstraintsSatisfied": true,
+    "softConstraintPenalty": 0,
+    "violatedSoftConstraints": []
+  }
+}

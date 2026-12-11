@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: timetable-postgres
+    environment:
+      POSTGRES_DB: timetable
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - timetable-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d timetable"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Timetable.Api/Dockerfile
+    container_name: timetable-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: http://+:5242
+      ConnectionStrings__PostgreSql: Host=postgres;Port=5432;Database=timetable;Username=postgres;Password=postgres
+      Data__DocsPath: /app/.docs
+      Frontend__Origin: http://localhost:3000
+    ports:
+      - "5242:5242"
+    volumes:
+      - ./.docs:/app/.docs:ro
+      - timetable-api-uploads:/app/App_Data
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5242
+    container_name: timetable-web
+    depends_on:
+      - api
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5242
+    ports:
+      - "3000:3000"
+
+volumes:
+  timetable-postgres-data:
+  timetable-api-uploads:
