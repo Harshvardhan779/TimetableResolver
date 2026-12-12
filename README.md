@@ -11,9 +11,11 @@ A full-stack constraint-based school timetable solver built with:
 
 ## Option 1: Run Everything with Docker Compose (Recommended)
 
-Start PostgreSQL, the .NET API, and the Next.js dashboard in a single command from the repository root:
+Create a local `.env` file from [`.env.example`](./.env.example) and set your database password (`.env` is gitignored):
 
 ```powershell
+Copy-Item .env.example .env
+# Edit .env and set POSTGRES_PASSWORD
 docker compose up --build
 ```
 
@@ -23,7 +25,7 @@ Services started:
 |---|---|---|
 | **Web Dashboard (Next.js)** | `http://localhost:3000` | `timetable-web` |
 | **Backend API (.NET 10)** | `http://localhost:5242` (`GET /api/health`) | `timetable-api` |
-| **Database (PostgreSQL 16)** | `localhost:5432` (`db=timetable`, `user=postgres`, `pass=postgres`) | `timetable-postgres` |
+| **Database (PostgreSQL 16)** | `localhost:5432` (configured via `.env`) | `timetable-postgres` |
 
 Useful Docker Compose commands:
 
@@ -49,10 +51,10 @@ docker compose down -v
 
 ### 1. Start the Database (PostgreSQL)
 
-Run PostgreSQL 16 in Docker (matches the default connection settings):
+Run PostgreSQL 16 in Docker (replace `<YOUR_POSTGRES_PASSWORD>` with a local password):
 
 ```powershell
-docker run --name timetable-postgres -e POSTGRES_DB=timetable -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -v timetable-postgres-data:/var/lib/postgresql/data -d postgres:16
+docker run --name timetable-postgres -e POSTGRES_DB=timetable -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=<YOUR_POSTGRES_PASSWORD> -p 5432:5432 -v timetable-postgres-data:/var/lib/postgresql/data -d postgres:16
 ```
 
 *(If you already have PostgreSQL installed locally instead of Docker, create a database named `timetable`.)*
@@ -71,7 +73,7 @@ From the repository root:
 
 ```powershell
 dotnet restore .\TimetableSolver.slnx
-$env:ConnectionStrings__PostgreSql = "Host=localhost;Port=5432;Database=timetable;Username=postgres;Password=postgres"
+$env:ConnectionStrings__PostgreSql = "Host=localhost;Port=5432;Database=timetable;Username=postgres;Password=<YOUR_POSTGRES_PASSWORD>"
 dotnet run --project .\Timetable.Api\Timetable.Api.csproj
 ```
 
@@ -133,12 +135,14 @@ npx tsc --noEmit
 ## Architecture & Project Structure
 
 ```text
+.github/workflows/ci.yml            GitHub Actions CI (backend tests, frontend checks, Docker build)
 TimetableSolver/                    DataLoader (Excel/JSON/Markdown), CP-SAT model, diagnostics
 TimetableSolver.Tests/              xUnit verification suite for DataLoader and CP-SAT rules
 Timetable.Api/                      ASP.NET Core Minimal API, EF Core PostgreSQL persistence, Dockerfile
 web/                                Next.js dashboard, Dockerfile, .env.local.example
 .docs/                              Assessment rules, curriculum, teacher roster, and JSON datasets
 docker-compose.yml                  Multi-container setup (PostgreSQL + API + Web)
+.env.example                        Template for local Docker/DB environment variables (never commit .env)
 TEACHER_CLASS_ALLOCATION.sample.xlsx  Sample Excel input for testing UI upload
 ```
 
@@ -196,9 +200,19 @@ TEACHER_CLASS_ALLOCATION.sample.xlsx  Sample Excel input for testing UI upload
 
 ---
 
+## Continuous Integration (GitHub Actions)
+
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs automatically on every `push` and `pull_request` to `main`:
+
+1. **`backend`:** Installs .NET `8.0` and `10.0`, restores `TimetableSolver.slnx`, builds in `Release`, and runs all xUnit tests in `TimetableSolver.Tests`.
+2. **`frontend`:** Installs Node `20` dependencies in `web/`, runs `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
+3. **`docker`:** Runs `docker compose config -q` and builds the `api` and `web` Docker images.
+
+---
+
 ## Publishing to GitHub
 
-`.gitignore` excludes `bin/`, `obj/`, `node_modules/`, `.next/`, `.env.local`, and `Timetable.Api/App_Data/`.
+`.gitignore` excludes `bin/`, `obj/`, `node_modules/`, `.next/`, `.env`, `.env.local`, and `Timetable.Api/App_Data/`. No passwords or secret files are committed—copy `.env.example` to `.env` locally only.
 
 ```powershell
 git init
