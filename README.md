@@ -1,11 +1,109 @@
 # RDPL Timetable Studio
 
-A full-stack constraint-based school timetable solver built with:
+**RDPL Timetable Studio** is a full-stack, constraint-based school timetable generator built for the RDPL technical assessment. It models a school's bell schedule, 52-period weekly curriculum, cross-section teacher assignments, block periods, and layout rules using **Google OR-Tools CP-SAT**, persists generated runs in **PostgreSQL**, exposes a **.NET 10 Minimal API**, and provides an interactive **Next.js** dashboard for inspecting section schedules, teacher schedules, and data quality gaps.
 
-- **.NET 10 / ASP.NET Core Minimal API** (`Timetable.Api`)
-- **Google OR-Tools CP-SAT** (`TimetableSolver`)
-- **Next.js 15 / React 19 / TypeScript** (`web`)
-- **PostgreSQL 16** (EF Core `jsonb` persistence for solver runs)
+---
+
+## Table of Contents
+
+1. [Project Explanation & Architecture](#project-explanation--architecture)
+2. [Constraint Model Design](#constraint-model-design)
+3. [Option 1: Run Everything with Docker Compose (Recommended)](#option-1-run-everything-with-docker-compose-recommended)
+4. [Option 2: Run Locally (DB + Backend + Frontend)](#option-2-run-locally-db--backend--frontend)
+5. [Testing & Sample Excel Upload](#testing--sample-excel-upload)
+6. [REST API Endpoints](#rest-api-endpoints)
+7. [Rule Mapping (`Timetable-Engine-Rules.md` → CP-SAT)](#rule-mapping-timetable-engine-rulesmd--cp-sat)
+8. [Dataset Coverage, Assumptions & Limitations](#dataset-coverage-assumptions--limitations)
+9. [Continuous Integration (GitHub Actions)](#continuous-integration-github-actions)
+
+---
+
+## Project Explanation & Architecture
+
+### The Problem
+Scheduling an entire school (`41` active sections across Pre-Nursery through Grade 12, `52` teaching periods/week per section = `2,132` slots) cannot be solved reliably with greedy placement because:
+- Teachers are shared across multiple sections and grades (no double-booking at the same day and period).
+- Multi-period block subjects (`periodsPerDay >= 2`) must occupy consecutive non-break slots.
+- Layout rules restrict where subjects can land (e.g., no break-crossing, no same-first-word subjects on the same day, no Games/Library in early periods).
+- Real school exports contain incomplete data (`UNASSIGNED-TT` placeholders, zero-workload rows, missing Pre-Primary curricula) that must be surfaced transparently rather than silently skipped or fabricated.
+
+### How the System Works
+
+```text
+  .docs/ (sections.json, bell-schedule.json, scheduling-rules.json,
+          CLASS_WISE_SUBJECTS.md, TEACHER_CLASS_ASSIGNMENTS.md, school-sample.json)
+      + optional uploaded TEACHER_CLASS_ALLOCATION.xlsx (App_Data/)
+                                    │
+                                    ▼
+                        DataLoader (TimetableSolver)
+          - Normalizes sections, curricula, bell schedule & teachers
+          - Flags UNASSIGNED_TEACHER, ZERO_WORKLOAD & MISSING_CURRICULUM
+                                    │
+                                    ▼
+              Pre-Solve Validator & ConstraintSolver (CP-SAT)
+          - Detects intrinsic rule/capacity impossibilities up front
+          - Solves feasible sections simultaneously with OR-Tools CpModel
+                                    │
+                                    ▼
+               Timetable.Api (.NET 10) + PostgreSQL (jsonb)
+          - Stores every run in timetable_runs and serves REST JSON
+                                    │
+                                    ▼
+                     Next.js Web Dashboard (localhost:3000)
+          - Chronological MON–SAT Section & Teacher views + break markers
+          - Filterable Data quality conflict explorer + .xlsx upload/reset
+```
+
+### Technology Stack
+
+| Layer | Technology | Role |
+|---|---|---|
+| **Constraint Engine** | C# / .NET 8 library + `Google.OrTools` (CP-SAT) + `ClosedXML` | Dataset loading, pre-solve diagnostics, CP-SAT modeling, and validation |
+| **Backend API** | .NET 10 / ASP.NET Core Minimal API + EF Core (`Npgsql`) | REST endpoints, Excel upload validation, and PostgreSQL persistence |
+| **Database** | PostgreSQL 16 (`jsonb`) | Stores historical solver runs (`timetable_runs`) |
+| **Frontend UI** | Next.js 15 / React 19 / TypeScript | Interactive dashboard for generating, inspecting, and auditing timetables |
+| **Automated Tests** | xUnit (`TimetableSolver.Tests`) | Verifies Excel/Markdown loading, CP-SAT hard rules, and `INFEASIBLE` reporting |
+| **Container & CI** | Docker, Docker Compose, GitHub Actions | Reproducible multi-service deployment and automated CI checks on `main` |
+
+### Project Structure
+
+```text
+.github/workflows/ci.yml              GitHub Actions CI (backend tests, frontend checks, Docker build)
+TimetableSolver/                      DataLoader, domain models, CP-SAT solver & diagnostics
+TimetableSolver.Tests/                xUnit test suite for DataLoader and CP-SAT rules
+Timetable.Api/                        ASP.NET Core Minimal API, EF Core PostgreSQL persistence, Dockerfile
+web/                                  Next.js dashboard, Dockerfile, .env.local.example
+.docs/                                Assessment rules, curriculum, teacher roster, and JSON datasets
+docker-compose.yml                    Multi-container setup (PostgreSQL + API + Web)
+.env.example                          Template for local Docker/DB environment variables (never commit .env)
+TEACHER_CLASS_ALLOCATION.sample.xlsx  Sample Excel input for testing UI upload
+```
+
+---
+
+## Constraint Model Design
+
+Inside [`TimetableSolver/TimetableSolver.cs`](./TimetableSolver/TimetableSolver.cs):
+
+1. **Decision Variables (`H4`):** For every schedulable `(section, curriculumItem, day, period)` in `bell-schedule.json` teaching slots, a Boolean variable $x_{s,c,d,p} \in \{0,1\}$ is created. Break periods (`Short Break`, `Lunch Break`) have no variables and can never be scheduled.
+2. **Slot & Quota Constraints (`H3`, `H7`, `H8`):**
+   - `AddExactlyOne` across all curriculum items for each `(section, day, teachingPeriod)`.
+   - Weekly sum equals `PeriodsPerWeek` (`52` per section); daily sum is `<= PeriodsPerDay`.
+3. **Shared-Teacher Collision Avoidance (`H1`, `T2`, `T6`/`AC8`):**
+   - `AddAtMostOne` across all sections taught by the same teacher at each `(day, period)`.
+   - Following production rule `T6`/`AC8`, `Activity Group` instructors are excluded from `H1` collision checks so whole-school simultaneous activities do not cause false infeasibility.
+4. **Block-Pair Modeling (`H5`, `B1`):**
+   - For subjects with `PeriodsPerDay >= 2`, consecutive non-break slot pairs (`1A–1B`, `2A–2B`, `3A–3B`, `4A–4B`, `5A–5B`) are linked via Boolean `pair` and `singleton` variables: `left + right == 2 * pair + leftSingle + rightSingle`, constrained by `sum(singletons) == PeriodsPerWeek % 2`. Even weekly totals form pure 2-period blocks; odd totals produce blocks plus exactly one singleton.
+5. **Layout & Subject Rules (`G1`, `G2`, `L1`, `L2`, `L3`, `H6`, `H9`):**
+   - `G1`: `Games`, `Library`, and `Games / Library` are fixed to `0` in periods `1` and `2`.
+   - `G2`: In Grades 11–12, `Games` and `Library` cannot appear on the same day.
+   - `L1`: Same-first-word subjects (e.g., `English Language` + `English Literature`, `Hindi` + `Hindi Vyakaran`) have daily presence variables constrained to `<= 1` per section per day.
+   - `L2`: Adjacent break-crossing slots (`P2–P3`, `P4–P5`, `P6–P7`) cannot hold the same subject.
+   - `L3`: Sliding 4-slot windows within contiguous non-break runs are constrained to `<= 3` periods of the same subject.
+6. **Soft Objective (`PR-MATH`):**
+   - Minimizes `10 × x` for `Mathematics` periods scheduled outside Mon–Thu morning periods (`1–4`).
+7. **Pre-Solve Diagnostics (`AC-7`):**
+   - Before invoking CP-SAT, `ValidateIntrinsicSectionRules` and teacher capacity checks identify impossible setups (such as `L1` requiring `7` exclusive days in a `6`-day week, `H5`/`H7` singleton-partner deadlocks, or teachers exceeding `52` periods/week) and surface clear explanations in `schedulingConflicts[]`.
 
 ---
 
@@ -132,22 +230,6 @@ npx tsc --noEmit
 
 ---
 
-## Architecture & Project Structure
-
-```text
-.github/workflows/ci.yml            GitHub Actions CI (backend tests, frontend checks, Docker build)
-TimetableSolver/                    DataLoader (Excel/JSON/Markdown), CP-SAT model, diagnostics
-TimetableSolver.Tests/              xUnit verification suite for DataLoader and CP-SAT rules
-Timetable.Api/                      ASP.NET Core Minimal API, EF Core PostgreSQL persistence, Dockerfile
-web/                                Next.js dashboard, Dockerfile, .env.local.example
-.docs/                              Assessment rules, curriculum, teacher roster, and JSON datasets
-docker-compose.yml                  Multi-container setup (PostgreSQL + API + Web)
-.env.example                        Template for local Docker/DB environment variables (never commit .env)
-TEACHER_CLASS_ALLOCATION.sample.xlsx  Sample Excel input for testing UI upload
-```
-
----
-
 ## REST API Endpoints
 
 | Method | Path | Purpose |
@@ -166,7 +248,7 @@ TEACHER_CLASS_ALLOCATION.sample.xlsx  Sample Excel input for testing UI upload
 
 ---
 
-## Rule Mapping (`Timetable-Engine-Rules.md` → CP-SAT Model)
+## Rule Mapping (`Timetable-Engine-Rules.md` → CP-SAT)
 
 | Rule ID | Tier | Implementation in `TimetableSolver` |
 |---|---|---|
@@ -193,10 +275,17 @@ TEACHER_CLASS_ALLOCATION.sample.xlsx  Sample Excel input for testing UI upload
 
 ---
 
-## Dataset Coverage & Known Gaps
+## Dataset Coverage, Assumptions & Limitations
 
-- `DataLoader.cs` reads `TEACHER_CLASS_ALLOCATION.xlsx` automatically via `ClosedXML` if uploaded via the dashboard (`Upload .xlsx`), placed in `.docs/` or `.docs/datasets/`, or pointed to via `Data__DocsPath`.
-- When `TEACHER_CLASS_ALLOCATION.xlsx` is absent, `DataLoader.cs` combines `TEACHER_CLASS_ASSIGNMENTS.md` and `datasets/school-sample.json`, yielding complete formal assignments for **4 feasible sections** (`Grade 1 - Lily`, `Grade 5 - Lily`, `Grade 8 - Lily`, `Grade 10 - Lily` — `208` slots) while explicitly flagging `Grade 12 - Lily` (`L1` same-first-word rule requires 7 exclusive days for `English Language` + `English Literature` in a 6-day week) and reporting all missing/unassigned/zero-workload conflicts.
+- **Missing primary Excel file:** `TEACHER_CLASS_ALLOCATION.xlsx` was not present in the provided `.docs/` package. `DataLoader.cs` reads it automatically via `ClosedXML` if uploaded through the UI (**Upload `.xlsx`**), placed in `.docs/` or `.docs/datasets/`, or configured via `Data__DocsPath`.
+- **Baseline `.docs` coverage:** When `TEACHER_CLASS_ALLOCATION.xlsx` is absent, `DataLoader.cs` falls back to `TEACHER_CLASS_ASSIGNMENTS.md` and `datasets/school-sample.json`, solving the **4 feasible complete sections** (`Grade 1 - Lily`, `Grade 5 - Lily`, `Grade 8 - Lily`, `Grade 10 - Lily` — `208` slots) while flagging all missing/unassigned/zero-workload gaps honestly.
+- **Inherent curriculum-vs-rule conflicts detected in `.docs`:**
+  - **Grades 11 & 12 (`L1`):** `English Language` (`5` ppw, max `2`/day → `3` days) + `English Literature` (`7` ppw, max `2`/day → `4` days) require `7` exclusive days in a `6`-day week under `L1`.
+  - **Grade 6 (`H5`/`B1` + `H7`):** `G.K./Moral` (`2` ppw, max `1`/day) has `0` singleton partners from other subjects to pair with under strict block pairing.
+- **Assumptions:**
+  - `teacher_availability` is empty in the dataset, so all teachers are treated as available across Monday–Saturday unless `OffDays` are populated.
+  - Specialist lab rooms are not present (`9` generic rooms for `41` sections), so room-type allocation rules (`R1`–`R2`) are inactive per `R5`.
+  - Pre-Primary/KG sections (`11` sections) have no curriculum in `CLASS_WISE_SUBJECTS.md` and are excluded per `P4`.
 
 ---
 
@@ -207,19 +296,3 @@ TEACHER_CLASS_ALLOCATION.sample.xlsx  Sample Excel input for testing UI upload
 1. **`backend`:** Installs .NET `8.0` and `10.0`, restores `TimetableSolver.slnx`, builds in `Release`, and runs all xUnit tests in `TimetableSolver.Tests`.
 2. **`frontend`:** Installs Node `20` dependencies in `web/`, runs `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
 3. **`docker`:** Runs `docker compose config -q` and builds the `api` and `web` Docker images.
-
----
-
-## Publishing to GitHub
-
-`.gitignore` excludes `bin/`, `obj/`, `node_modules/`, `.next/`, `.env`, `.env.local`, and `Timetable.Api/App_Data/`. No passwords or secret files are committed—copy `.env.example` to `.env` locally only.
-
-```powershell
-git init
-git add .
-git status   # verify no local secrets, bin/, obj/, node_modules/, or App_Data/ are staged
-git commit -m "Build RDPL Timetable Studio"
-git branch -M main
-git remote add origin https://github.com/Harshvardhan779/TimetableResolver.git
-git push -u origin main
-```
