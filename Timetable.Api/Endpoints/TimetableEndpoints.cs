@@ -84,6 +84,44 @@ public static class TimetableEndpoints
             .Produces<TimetableRunResponse>()
             .Produces(StatusCodes.Status404NotFound);
 
+        group.MapGet("/runs", async (ITimetableService service, CancellationToken cancellationToken) =>
+                TypedResults.Ok(await service.GetRunsAsync(cancellationToken)))
+            .WithName("GetTimetableRuns")
+            .WithSummary("List persisted solver run summaries newest-first")
+            .Produces<IReadOnlyList<TimetableRunSummaryDto>>();
+
+        group.MapGet("/runs/{id:guid}", async Task<Results<Ok<TimetableRunResponse>, NotFound>> (
+                Guid id,
+                ITimetableService service,
+                CancellationToken cancellationToken) =>
+            {
+                var run = await service.GetRunByIdAsync(id, cancellationToken);
+                return run is null ? TypedResults.NotFound() : TypedResults.Ok(run);
+            })
+            .WithName("GetTimetableRunById")
+            .WithSummary("Get one persisted solver run by ID")
+            .Produces<TimetableRunResponse>()
+            .Produces(StatusCodes.Status404NotFound);
+
+        group.MapDelete("/runs/{id:guid}", async Task<Results<NoContent, NotFound>> (
+                Guid id,
+                ITimetableService service,
+                CancellationToken cancellationToken) =>
+            {
+                var deleted = await service.DeleteRunAsync(id, cancellationToken);
+                return deleted ? TypedResults.NoContent() : TypedResults.NotFound();
+            })
+            .WithName("DeleteTimetableRun")
+            .WithSummary("Delete a single persisted solver run")
+            .Produces(StatusCodes.Status204NoContent)
+            .Produces(StatusCodes.Status404NotFound);
+
+        group.MapDelete("/runs", async (ITimetableService service, CancellationToken cancellationToken) =>
+                TypedResults.Ok(await service.ClearRunsAsync(cancellationToken)))
+            .WithName("ClearTimetableRuns")
+            .WithSummary("Delete all persisted solver runs from PostgreSQL")
+            .Produces<ClearRunsResponse>();
+
         group.MapGet("/sections", async Task<Results<Ok<IReadOnlyDictionary<string, Dictionary<string, List<SlotLesson>>>>, NotFound>> (
                 ITimetableService service,
                 CancellationToken cancellationToken) =>

@@ -56,9 +56,67 @@ public sealed class TimetableService(
             .AsNoTracking()
             .OrderByDescending(run => run.CreatedAt)
             .FirstOrDefaultAsync(cancellationToken);
-        if (entity is null)
-            return null;
+        return entity is null ? null : ToRunResponse(entity);
+    }
 
+    public async Task<IReadOnlyList<TimetableRunSummaryDto>> GetRunsAsync(CancellationToken cancellationToken)
+    {
+        var entities = await db.TimetableRuns
+            .AsNoTracking()
+            .OrderByDescending(run => run.CreatedAt)
+            .Take(50)
+            .ToListAsync(cancellationToken);
+
+        var summaries = new List<TimetableRunSummaryDto>(entities.Count);
+        foreach (var entity in entities)
+        {
+            var result = JsonSerializer.Deserialize<TimetableResult>(entity.Payload, JsonOptions);
+            summaries.Add(new TimetableRunSummaryDto(
+                entity.Id,
+                entity.CreatedAt,
+                entity.Status,
+                entity.Success,
+                result?.Solver.WallTimeMs ?? 0,
+                result?.Solver.ObjectiveValue ?? 0,
+                result?.Summary.SectionsTotal ?? 0,
+                result?.Summary.SectionsScheduled ?? 0,
+                result?.Summary.TotalSlotsScheduled ?? 0,
+                result?.Summary.TeachersInvolved ?? 0,
+                result?.DataConflicts.Count ?? 0,
+                result?.SchedulingConflicts.Count ?? 0,
+                result?.Summary.AssignmentSource ?? ""));
+        }
+        return summaries;
+    }
+
+    public async Task<TimetableRunResponse?> GetRunByIdAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var entity = await db.TimetableRuns
+            .AsNoTracking()
+            .FirstOrDefaultAsync(run => run.Id == id, cancellationToken);
+        return entity is null ? null : ToRunResponse(entity);
+    }
+
+    public async Task<bool> DeleteRunAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var entity = await db.TimetableRuns.FirstOrDefaultAsync(run => run.Id == id, cancellationToken);
+        if (entity is null)
+            return false;
+
+        db.TimetableRuns.Remove(entity);
+        await db.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task<ClearRunsResponse> ClearRunsAsync(CancellationToken cancellationToken)
+    {
+        var deleted = await db.TimetableRuns.ExecuteDeleteAsync(cancellationToken);
+        logger.LogInformation("Cleared {Count} persisted timetable runs", deleted);
+        return new ClearRunsResponse(deleted);
+    }
+
+    private static TimetableRunResponse ToRunResponse(TimetableRunEntity entity)
+    {
         var result = JsonSerializer.Deserialize<TimetableResult>(entity.Payload, JsonOptions)
             ?? throw new InvalidOperationException("Stored timetable run payload is invalid.");
         return new TimetableRunResponse(

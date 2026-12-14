@@ -34,3 +34,22 @@ public sealed record ConflictsResponse(
     IReadOnlyList<DataConflict> DataConflicts,
     IReadOnlyList<string> SchedulingConflicts,
     string? SolverStatus);
+
+/// <summary>Summarizes a persisted solver run for run history selection.</summary>
+public sealed record TimetableRunSummaryDto(
+    Guid Id,
+    DateTimeOffset CreatedAt,
+    string Status,
+    bool Success,
+    long WallTimeMs,
+    long ObjectiveValue,
+    int SectionsTotal,
+    int SectionsScheduled,
+    int TotalSlotsScheduled,
+    int TeachersInvolved,
+    int DataConflictCount,
+    int SchedulingConflictCount,
+    string AssignmentSource);
+
+/// <summary>Reports how many persisted solver runs were removed.</summary>
+public sealed record ClearRunsResponse(int DeletedCount);

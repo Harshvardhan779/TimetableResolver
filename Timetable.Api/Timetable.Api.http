@@ -9,7 +9,10 @@ GET {{baseUrl}}/api/timetable/data
 ### Current generated result (404 until a run has been generated)
 GET {{baseUrl}}/api/timetable/current
 
-### Generate and store a timetable
+### List persisted solver run history (newest first)
+GET {{baseUrl}}/api/timetable/runs
+
+### Generate and store a fresh timetable
 POST {{baseUrl}}/api/timetable/generate
 Content-Type: application/json
 

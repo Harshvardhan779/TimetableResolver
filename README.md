@@ -220,13 +220,14 @@ npm run lint
 npx tsc --noEmit
 ```
 
-### Upload an Allocation Workbook via the UI
+### Fresh Upload, Fresh Timetable & Run History via the UI
 
 1. Leave `.docs/` untouched (assessment rules forbid modifying or inventing data inside `.docs/`).
-2. Open `http://localhost:3000` and click **Upload `.xlsx`**.
-3. Select either your real `TEACHER_CLASS_ALLOCATION.xlsx` or the included test workbook [`TEACHER_CLASS_ALLOCATION.sample.xlsx`](./TEACHER_CLASS_ALLOCATION.sample.xlsx) (`358` rows; solves `24/41` feasible sections = `1,248` slots while demonstrating `MISSING_CURRICULUM`, `CURRICULUM_RULE_CONFLICT`, `UNASSIGNED_TEACHER`, and `ZERO_WORKLOAD`).
-4. Click **Generate timetable** to solve and inspect **Sections**, **Teachers**, and **Data quality**.
-5. Click **Reset to `.docs`** in the Data quality header to remove the uploaded workbook and revert to baseline `.docs`.
+2. Open `http://localhost:3000` and click **Fresh upload (`.xlsx`)**.
+3. Select either your real `TEACHER_CLASS_ALLOCATION.xlsx` or the included test workbook [`TEACHER_CLASS_ALLOCATION.sample.xlsx`](./TEACHER_CLASS_ALLOCATION.sample.xlsx) (`358` rows; solves `24/41` feasible sections = `1,248` slots while demonstrating `MISSING_CURRICULUM`, `CURRICULUM_RULE_CONFLICT`, `UNASSIGNED_TEACHER`, and `ZERO_WORKLOAD`). Uploading clears the active schedule preview so you start fresh.
+4. Click **Generate fresh timetable** to run CP-SAT and save a new run in PostgreSQL, then inspect **Sections**, **Teachers**, and **Data quality**.
+5. Use the **Resolver run history** panel to load, inspect, or delete any older generated run stored in PostgreSQL (or click **Clear history** to wipe saved runs).
+6. Click **Reset to `.docs`** in the Data quality header to remove the uploaded workbook and revert to baseline `.docs`.
 
 ---
 
@@ -241,6 +242,10 @@ npx tsc --noEmit
 | `DELETE` | `/api/timetable/allocations` | Clear uploaded workbook and revert to `.docs` baseline |
 | `POST` | `/api/timetable/generate` | Run CP-SAT solver and persist run in PostgreSQL |
 | `GET` | `/api/timetable/current` | Retrieve most recent solver run |
+| `GET` | `/api/timetable/runs` | List persisted solver run summaries (newest first) |
+| `GET` | `/api/timetable/runs/{id}` | Retrieve a specific historical solver run by ID |
+| `DELETE` | `/api/timetable/runs/{id}` | Delete a single persisted solver run |
+| `DELETE` | `/api/timetable/runs` | Clear all persisted solver runs from PostgreSQL |
 | `GET` | `/api/timetable/sections` | All scheduled section timetables from latest run |
 | `GET` | `/api/timetable/sections/{id}` | Single section timetable by ID or display name |
 | `GET` | `/api/timetable/teachers` | All teacher timetables from latest run |

@@ -82,38 +82,64 @@ type RunResponse = {
   result: TimetableResult;
 };
 
+type RunSummary = {
+  id: string;
+  createdAt: string;
+  status: string;
+  success: boolean;
+  wallTimeMs: number;
+  objectiveValue: number;
+  sectionsTotal: number;
+  sectionsScheduled: number;
+  totalSlotsScheduled: number;
+  teachersInvolved: number;
+  dataConflictCount: number;
+  schedulingConflictCount: number;
+  assignmentSource: string;
+};
+
 const DEFAULT_WEEKDAYS = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
 const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5242";
 
 export default function Home() {
   const [data, setData] = useState<DataSummary | null>(null);
   const [run, setRun] = useState<RunResponse | null>(null);
+  const [runs, setRuns] = useState<RunSummary[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingRunId, setLoadingRunId] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [clearingHistory, setClearingHistory] = useState(false);
   const [error, setError] = useState("");
   const [uploadNotice, setUploadNotice] = useState("");
   const [viewMode, setViewMode] = useState<"section" | "teacher">("section");
   const [activeItem, setActiveItem] = useState("");
-  const [activeNav, setActiveNav] = useState<"overview" | "timetable" | "conflicts">("overview");
+  const [activeNav, setActiveNav] = useState<"overview" | "timetable" | "history" | "conflicts">("overview");
   const [conflictTypeFilter, setConflictTypeFilter] = useState("ALL");
   const [conflictQuery, setConflictQuery] = useState("");
   const [showAllConflicts, setShowAllConflicts] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (preserveActiveRun = false) => {
     setLoading(true);
     setError("");
     try {
-      const [dataResponse, runResponse] = await Promise.all([
+      const [dataResponse, runResponse, runsResponse] = await Promise.all([
         fetch(`${apiBase}/api/timetable/data`, { cache: "no-store" }),
-        fetch(`${apiBase}/api/timetable/current`, { cache: "no-store" }),
+        preserveActiveRun ? Promise.resolve(null) : fetch(`${apiBase}/api/timetable/current`, { cache: "no-store" }),
+        fetch(`${apiBase}/api/timetable/runs`, { cache: "no-store" }),
       ]);
       if (!dataResponse.ok) throw new Error(`Could not load dataset summary (${dataResponse.status}).`);
       setData((await dataResponse.json()) as DataSummary);
-      if (runResponse.ok) setRun((await runResponse.json()) as RunResponse);
-      else if (runResponse.status === 404) setRun(null);
-      else throw new Error(`Could not load latest timetable (${runResponse.status}).`);
+
+      if (runResponse) {
+        if (runResponse.ok) setRun((await runResponse.json()) as RunResponse);
+        else if (runResponse.status === 404) setRun(null);
+        else throw new Error(`Could not load latest timetable (${runResponse.status}).`);
+      }
+
+      if (runsResponse.ok) setRuns((await runsResponse.json()) as RunSummary[]);
+      else if (runsResponse.status === 404) setRuns([]);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The API could not be reached.");
     } finally {
@@ -175,6 +201,8 @@ export default function Home() {
 
   const visibleConflicts = showAllConflicts ? filteredConflicts : filteredConflicts.slice(0, 10);
   const schedulingConflicts = run?.result.schedulingConflicts ?? [];
+  const latestRunId = runs[0]?.id;
+  const isViewingHistoricalRun = Boolean(run && latestRunId && run.id !== latestRunId);
 
   async function generateTimetable() {
     setGenerating(true);
@@ -190,8 +218,10 @@ export default function Home() {
         const detail = await response.text();
         throw new Error(detail || `Generation failed (${response.status}).`);
       }
-      setRun((await response.json()) as RunResponse);
-      await load();
+      const generated = (await response.json()) as RunResponse;
+      setRun(generated);
+      setActiveItem("");
+      await load(true);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Timetable generation failed.");
     } finally {
@@ -220,10 +250,13 @@ export default function Home() {
       }
       const updated = (await response.json()) as DataSummary;
       setData(updated);
+      // Clear active schedule view so the user starts fresh with the newly uploaded workbook
+      setRun(null);
+      setActiveItem("");
       setConflictTypeFilter("ALL");
       setShowAllConflicts(false);
       setUploadNotice(
-        `Loaded "${file.name}" — ${updated.sectionsSchedulable} of ${updated.sectionsTotal} sections ready. Click Generate timetable to solve.`,
+        `Fresh upload loaded ("${file.name}") — ${updated.sectionsSchedulable} of ${updated.sectionsTotal} sections ready. Click Generate fresh timetable to solve, or select an older run from Run history.`,
       );
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Workbook upload failed.");
@@ -244,13 +277,69 @@ export default function Home() {
       }
       const updated = (await response.json()) as DataSummary;
       setData(updated);
+      setRun(null);
+      setActiveItem("");
       setConflictTypeFilter("ALL");
       setShowAllConflicts(false);
-      setUploadNotice("Reverted to default .docs dataset files.");
+      setUploadNotice("Reverted to default .docs dataset files. Click Generate fresh timetable to solve, or view an older run below.");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not reset uploaded workbook.");
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleSelectHistoryRun(id: string) {
+    setLoadingRunId(id);
+    setError("");
+    setUploadNotice("");
+    try {
+      const response = await fetch(`${apiBase}/api/timetable/runs/${id}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Could not load run (${response.status}).`);
+      const historical = (await response.json()) as RunResponse;
+      setRun(historical);
+      setActiveItem("");
+      document.getElementById("timetable")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveNav("timetable");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not load historical run.");
+    } finally {
+      setLoadingRunId(null);
+    }
+  }
+
+  async function handleDeleteHistoryRun(id: string) {
+    setLoadingRunId(id);
+    setError("");
+    try {
+      const response = await fetch(`${apiBase}/api/timetable/runs/${id}`, { method: "DELETE" });
+      if (!response.ok && response.status !== 404) {
+        throw new Error(`Could not delete run (${response.status}).`);
+      }
+      const wasActive = run?.id === id;
+      await load(!wasActive);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not delete historical run.");
+    } finally {
+      setLoadingRunId(null);
+    }
+  }
+
+  async function handleClearHistory() {
+    setClearingHistory(true);
+    setError("");
+    setUploadNotice("");
+    try {
+      const response = await fetch(`${apiBase}/api/timetable/runs`, { method: "DELETE" });
+      if (!response.ok) throw new Error(`Could not clear run history (${response.status}).`);
+      setRun(null);
+      setRuns([]);
+      setActiveItem("");
+      setUploadNotice("Cleared saved solver runs from PostgreSQL.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not clear run history.");
+    } finally {
+      setClearingHistory(false);
     }
   }
 
@@ -284,6 +373,13 @@ export default function Home() {
           onClick={() => setActiveNav("timetable")}
         >
           <span>▦</span> Timetables
+        </a>
+        <a
+          className={`${styles.navItem} ${activeNav === "history" ? styles.navActive : ""}`}
+          href="#history"
+          onClick={() => setActiveNav("history")}
+        >
+          <span>◷</span> Run history
         </a>
         <a
           className={`${styles.navItem} ${activeNav === "conflicts" ? styles.navActive : ""}`}
@@ -327,11 +423,11 @@ export default function Home() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploading || generating || loading}
               >
-                {uploading ? "Uploading…" : "Upload .xlsx"}
+                {uploading ? "Uploading…" : "Fresh upload (.xlsx)"}
               </button>
               <button className={styles.generateButton} onClick={generateTimetable} disabled={generating || uploading || loading}>
                 {generating ? <span className={styles.spinner} /> : <span>✦</span>}
-                {generating ? "Generating…" : "Generate timetable"}
+                {generating ? "Generating…" : "Generate fresh timetable"}
               </button>
             </div>
           </div>
@@ -343,7 +439,7 @@ export default function Home() {
             <Metric label="Active sections" value={data?.sectionsTotal ?? "—"} detail="Across all grade levels" icon="▦" />
             <Metric label="Schedulable sections" value={data?.sectionsSchedulable ?? "—"} detail="Complete 52-period curriculum & assignments" icon="✓" accent />
             <Metric label="Data conflicts" value={allConflicts.length || data?.dataConflictCount || 0} detail="Require attention before full run" icon="⚑" warning />
-            <Metric label="Last solver status" value={run?.status ?? "Not run"} detail={run ? `${run.result.solver.wallTimeMs} ms runtime` : "No timetable generated"} icon="◷" />
+            <Metric label="Active solver status" value={run?.status ?? "Not run"} detail={run ? `${run.result.solver.wallTimeMs} ms · ${isViewingHistoricalRun ? "Historical run" : "Latest run"}` : "Ready for fresh solve"} icon="◷" />
           </div>
 
           {schedulingConflicts.length > 0 && (
@@ -368,6 +464,17 @@ export default function Home() {
                 </p>
               </div>
               <div className={styles.headerBadges}>
+                {isViewingHistoricalRun && latestRunId && (
+                  <button
+                    type="button"
+                    className={styles.resetButton}
+                    onClick={() => handleSelectHistoryRun(latestRunId)}
+                    disabled={loadingRunId !== null}
+                  >
+                    Back to latest
+                  </button>
+                )}
+                {isViewingHistoricalRun && <span className={styles.historyBadge}>Historical run</span>}
                 {run?.result.validation && (
                   <span className={styles.penaltyBadge}>
                     Penalty: {run.result.validation.softConstraintPenalty}
@@ -524,6 +631,79 @@ export default function Home() {
               {!loading && filteredConflicts.length === 0 && <div className={styles.emptyConflicts}>No matching data conflicts.</div>}
             </div>
           </section>
+
+          <section className={styles.panel} id="history">
+            <div className={styles.panelHeader}>
+              <div>
+                <h2>Resolver run history</h2>
+                <p>Switch between previous timetable generations saved in PostgreSQL.</p>
+              </div>
+              <div className={styles.headerBadges}>
+                {runs.length > 0 && (
+                  <button
+                    type="button"
+                    className={styles.dangerGhostButton}
+                    onClick={handleClearHistory}
+                    disabled={clearingHistory || generating}
+                  >
+                    {clearingHistory ? "Clearing…" : "Clear history"}
+                  </button>
+                )}
+                <span className={styles.penaltyBadge}>{runs.length} saved</span>
+              </div>
+            </div>
+            {runs.length > 0 ? (
+              <div className={styles.historyList}>
+                {runs.map((item, idx) => {
+                  const isActive = run?.id === item.id;
+                  const isBusy = loadingRunId === item.id;
+                  return (
+                    <div className={`${styles.historyRow} ${isActive ? styles.historyRowActive : ""}`} key={item.id}>
+                      <div className={styles.historyPrimary}>
+                        <div className={styles.historyTop}>
+                          <span className={`${styles.statusPill} ${item.success ? styles.statusGood : styles.statusWarn}`}>
+                            <span />
+                            {item.status}
+                          </span>
+                          <strong>{new Date(item.createdAt).toLocaleString()}</strong>
+                          {idx === 0 && <span className={styles.latestTag}>Latest</span>}
+                          {isActive && <span className={styles.activeTag}>Viewing</span>}
+                        </div>
+                        <p>
+                          {item.sectionsScheduled}/{item.sectionsTotal} sections · {item.totalSlotsScheduled.toLocaleString()} periods · {item.teachersInvolved} teachers · {item.wallTimeMs} ms
+                          {item.assignmentSource ? ` · ${item.assignmentSource}` : ""}
+                        </p>
+                      </div>
+                      <div className={styles.historyActions}>
+                        <button
+                          type="button"
+                          className={isActive ? styles.toggleButtonActive : styles.toggleButton}
+                          onClick={() => handleSelectHistoryRun(item.id)}
+                          disabled={isActive || isBusy}
+                        >
+                          {isBusy ? "Loading…" : isActive ? "Active" : "View timetable"}
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.deleteButton}
+                          onClick={() => handleDeleteHistoryRun(item.id)}
+                          disabled={isBusy}
+                          aria-label={`Delete run from ${new Date(item.createdAt).toLocaleString()}`}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className={styles.emptyConflicts}>
+                {loading ? "Loading run history…" : "No saved solver runs in PostgreSQL yet. Click Generate fresh timetable to create one."}
+              </div>
+            )}
+          </section>
+
           <footer className={styles.footer}>RDPL Timetable Studio <span>•</span> Google OR-Tools CP-SAT <span>•</span> PostgreSQL</footer>
         </div>
       </section>
